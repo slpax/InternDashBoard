@@ -1,0 +1,37 @@
+namespace InternDashBoard.Api.Features.Attendance.Sync;
+
+// Represents one original event read from the
+// external attendance website.
+public sealed record AttendanceWebsiteEvent(
+    string FileNo,
+    DateOnly Date,
+    TimeOnly Time,
+    string RawStatus);
+
+// Describes what happened during one synchronization.
+public sealed record AttendanceWebsiteSyncResult(
+    int SourceEvents,
+    int RegisteredInternEvents,
+    int DailyRecords,
+    int InsertedRows,
+    int UpdatedRows,
+    int IgnoredUnregisteredRows,
+    DateTime SyncedAt);
+
+// Reads attendance events from the external website.
+// This interface does not save anything to SQL Server.
+public interface IAttendanceWebsiteClient
+{
+    Task<IReadOnlyList<AttendanceWebsiteEvent>>
+        GetEventsAsync(
+            CancellationToken cancellationToken = default);
+}
+
+// Converts website events into daily records
+// and saves registered interns' attendance.
+public interface IAttendanceWebsiteSyncService
+{
+    Task<AttendanceWebsiteSyncResult>
+        SyncRegisteredInternsAsync(
+            CancellationToken cancellationToken = default);
+}

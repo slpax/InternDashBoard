@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <title>بوابة تدريب مدينة الملك فهد الطبية</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <section id="auth-shell" class="auth-shell">
+    <div class="auth-brand">
+      <img src="./assets/kfmc-logo.png" alt="مدينة الملك فهد الطبية" class="auth-logo" />
+      <div class="brand-copy">
+        <p class="eyebrow">بوابة التدريب</p>
+        <h1>مدينة الملك فهد الطبية</h1>
+        <p>منصة موحّدة لمتابعة التدريب، الحضور، المشاريع، المهام والتقييمات.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button" data-auth-tab="login">تسجيل الدخول</button>
+        <button id="tab-register" class="auth-tab" type="button" data-auth-tab="register">إنشاء حساب متدرب</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="form-heading">
+          <h2>مرحبًا بعودتك</h2>
+          <p>استخدم حسابك للوصول إلى لوحة التحكم المناسبة لصلاحياتك.</p>
+        </div>
+        <label class="field"><span>البريد الإلكتروني</span><input id="login-email" type="email" autocomplete="username" placeholder="name@example.com" required /></label>
+        <label class="field"><span>كلمة المرور</span><input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" required /></label>
+        <button class="primary-btn full" type="submit"><span>دخول</span><span>←</span></button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <div class="form-heading">
+          <h2>إنشاء حساب متدرب</h2>
+          <p>أدخل الرقم الوظيفي أولًا للتحقق من أهلية التسجيل.</p>
+        </div>
+        <div class="inline-field">
+          <label class="field grow"><span>FileNo / الرقم الوظيفي</span><input id="reg-fileno" inputmode="numeric" placeholder="مثال: 13477" required /></label>
+          <button id="check-fileno-btn" class="secondary-btn check-btn" type="button">تحقق</button>
+        </div>
+        <div id="eligibility-box" class="eligibility-box hidden"></div>
+        <div id="registration-details" class="registration-details hidden">
+          <label class="field"><span>الاسم الكامل</span><input id="reg-name" required /></label>
+          <label class="field"><span>البريد الإلكتروني</span><input id="reg-email" type="email" required /></label>
+          <label class="field"><span>رقم الجوال</span><input id="reg-phone" type="tel" /></label>
+          <label class="field"><span>كلمة المرور</span><input id="reg-password" type="password" minlength="8" required /></label>
+          <button class="primary-btn full" type="submit">إنشاء الحساب</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><img src="./assets/kfmc-logo.png" alt="مدينة الملك فهد الطبية" /></div>
+      <div class="sidebar-user"><div class="avatar" id="sidebar-avatar">م</div><div><strong id="sidebar-name">المستخدم</strong><span id="sidebar-role">—</span></div></div>
+      <nav id="nav-list" class="nav-list"></nav>
+      <div class="sidebar-bottom">
+        <button id="refresh-btn" class="nav-btn subtle" type="button"><span class="nav-icon">↻</span><span>تحديث البيانات</span></button>
+        <button id="logout-btn" class="nav-btn danger" type="button"><span class="nav-icon">⇥</span><span>تسجيل الخروج</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-main"><button id="mobile-menu-btn" class="icon-btn mobile-only" type="button">☰</button><div><p class="eyebrow" id="page-kicker">لوحة التحكم</p><h2 id="page-title">الرئيسية</h2></div></div>
+        <div class="topbar-actions"><button id="notification-shortcut" class="icon-btn" type="button">🔔<span id="notification-badge" class="notification-badge hidden">0</span></button><div class="status-pill"><span class="status-dot"></span><span>متصل</span></div></div>
+      </header>
+      <section id="view-root" class="view-root"></section>
+    </main>
+  </div>
+
+  <template id="loading-template"><div class="loading-state"><div class="spinner"></div><p>جاري تحميل البيانات...</p></div></template>
+  <script src="./app.js"></script>
+</body>
+</html>

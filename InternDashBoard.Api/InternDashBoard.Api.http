@@ -1,0 +1,13 @@
+@InternDashBoard.Api_HostAddress = http://localhost:5275
+
+### Test database connection
+GET {{InternDashBoard.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+### Test user by FileNo
+GET {{InternDashBoard.Api_HostAddress}}/api/users/TEST001
+Accept: application/json
+
+###

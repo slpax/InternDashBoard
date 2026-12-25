@@ -1,0 +1,24 @@
+# dependencies & build output
+node_modules/
+dist/
+build/
+bin/
+obj/
+*.user
+.vs/
+
+# local databases
+*.db
+*.db-shm
+*.db-wal
+
+# secrets / local env
+.env
+.env.*
+appsettings.Local.json
+
+# tooling caches
+.wrangler/
+.next/
+.sites-runtime/
+.openai/
