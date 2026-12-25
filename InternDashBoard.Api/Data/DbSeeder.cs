@@ -427,7 +427,6 @@ public static class DbSeeder
 
         // Adjust hours so totals match the KFMC report (209.53 h over 29 worked days).
         var workedEarlier = rows.Where(r => r.Date.CompareTo("2026-07-30") < 0 && r.Out != null).OrderBy(r => r.Date).ToList();
-        var idx = 0;
         for (var i = 0; i < rows.Count; i++)
         {
             var r = rows[i];
