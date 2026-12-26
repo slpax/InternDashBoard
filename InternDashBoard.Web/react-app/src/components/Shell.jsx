@@ -108,6 +108,10 @@ export default function Shell({ me, role, view, setView, onLogout, children }) {
           </div>
         </header>
         <main className="content">{children}</main>
+        <footer className="site-footer" dir="rtl">
+          <span>© {new Date().getFullYear()} بوابة التدريب — مدينة الملك فهد الطبية</span>
+          <span className="site-credit">Created by <strong>Malik</strong></span>
+        </footer>
       </div>
     </div>
   );

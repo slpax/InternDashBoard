@@ -200,12 +200,12 @@ builder.Services
         options.Cookie.SameSite =
             SameSiteMode.Lax;
 
-        // HTTP works locally.
-        // Production cookies will require HTTPS.
+        // Mark the cookie Secure automatically when the site is served over HTTPS.
+        // Can be forced with Cookies:SecureAlways = true once HTTPS is guaranteed.
         options.Cookie.SecurePolicy =
-            builder.Environment.IsDevelopment()
-                ? CookieSecurePolicy.SameAsRequest
-                : CookieSecurePolicy.Always;
+            builder.Configuration.GetValue("Cookies:SecureAlways", false)
+                ? CookieSecurePolicy.Always
+                : CookieSecurePolicy.SameAsRequest;
 
         options.Cookie.Path = "/";
 
@@ -493,7 +493,7 @@ app.UseSwaggerUI();
 // developing on http://localhost:5275.
 //
 // Production environments still redirect to HTTPS.
-if (!app.Environment.IsDevelopment())
+if (app.Configuration.GetValue("HttpsRedirection:Enabled", false))
 {
     app.UseHttpsRedirection();
 }

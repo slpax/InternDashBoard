@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import {
   User, ChevronLeft, Info, Headset, ShieldCheck, Clock3, FolderKanban,
-  CheckCircle2, AlertCircle, LoaderCircle, KeyRound, ArrowRight, Sparkles,
+  CheckCircle2, AlertCircle, LoaderCircle, KeyRound, ArrowRight, Sparkles, Mail, Phone,
 } from "lucide-react";
+
+export const SUPPORT_EMAIL = "malikalbishre@gmail.com";
+export const SUPPORT_PHONE = "+966590851169";
 import { api, endpoints, isDemo, ApiError } from "../api";
 import logo from "../assets/kfmc-logo.png";
 import { Modal } from "../components/Ui";
@@ -147,6 +150,7 @@ export default function Auth({ onLoggedIn }) {
 
       {/* ============ Cream panel with login card ============ */}
       <section className="auth-panel">
+        <div className="auth-panel-inner">
         <div className="auth-card">
           {step === "fileNo" && (
             <form onSubmit={handleCheck}>
@@ -284,13 +288,21 @@ export default function Auth({ onLoggedIn }) {
             </form>
           )}
         </div>
+
+        <div className="auth-contact" aria-label="بيانات التواصل للدعم الفني">
+          <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr"><Mail size={15} /> {SUPPORT_EMAIL}</a>
+          <a href={`tel:${SUPPORT_PHONE}`} dir="ltr"><Phone size={15} /> {SUPPORT_PHONE}</a>
+        </div>
+        <p className="auth-credit">Created by <strong>Malik</strong></p>
+        </div>
       </section>
 
       {support && (
         <Modal title="الدعم الفني" subtitle="إدارة التدريب — مدينة الملك فهد الطبية" onClose={() => setSupport(false)}>
           <div className="auth-support">
-            <p style={{ marginTop: 0 }}>للمساعدة في رقم الملف أو كلمة المرور أو بيانات الحساب، تواصل مع إدارة التدريب:</p>
-            <a href="mailto:training@kfmc.med.sa"><Headset size={16} /> training@kfmc.med.sa</a>
+            <p style={{ marginTop: 0 }}>للمساعدة في رقم الملف أو كلمة المرور أو بيانات الحساب، تواصل مع الدعم الفني:</p>
+            <a href={`mailto:${SUPPORT_EMAIL}`} dir="ltr"><Mail size={16} /> {SUPPORT_EMAIL}</a>
+            <a href={`tel:${SUPPORT_PHONE}`} dir="ltr"><Phone size={16} /> {SUPPORT_PHONE}</a>
             <div className="auth-support" style={{ marginTop: 10, background: "#fff", fontSize: 12 }}>
               <AlertCircle size={15} style={{ verticalAlign: "-3px", color: "var(--gold-ink)" }} />{" "}
               {demoMode
