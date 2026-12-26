@@ -463,6 +463,15 @@ using (var scope = app.Services.CreateScope())
 }
 
 // ----------------------------------------------------
+// STATIC FRONTEND (wwwroot) — the React build is copied
+// here by the deployment script so the UI and API share
+// one origin (cookies/CORS work without extra setup).
+// ----------------------------------------------------
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+// ----------------------------------------------------
 // CORS
 // ----------------------------------------------------
 
@@ -505,6 +514,25 @@ app.UseAuthorization();
 // ----------------------------------------------------
 
 app.MapControllers();
+
+// SPA fallback: any non-API route returns the React index.html.
+var spaIndex = app.Environment.WebRootFileProvider.GetFileInfo("index.html");
+if (spaIndex.Exists && app.Environment.WebRootPath is { Length: > 0 } webRoot)
+{
+    var spaIndexPath = Path.Combine(webRoot, "index.html");
+
+    app.MapFallback(async context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        context.Response.ContentType = "text/html; charset=utf-8";
+        await context.Response.SendFileAsync(spaIndexPath);
+    });
+}
 
 // ----------------------------------------------------
 // DATABASE HEALTH CHECK

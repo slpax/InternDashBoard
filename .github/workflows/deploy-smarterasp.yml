@@ -1,0 +1,49 @@
+name: Deploy full stack to SmarterASP
+
+# One-time setup (repo Settings -> Secrets and variables -> Actions):
+#   Secrets:  SMARTERASP_FTP_HOST, SMARTERASP_FTP_USER, SMARTERASP_FTP_PASSWORD, SMARTERASP_SQL_CONNECTION
+#   Variable: SMARTERASP_SITE_URL   (e.g. https://yoursite.smarterasp.net)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smarterasp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: InternDashBoard.Web/react-app/package-lock.json
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Build, publish and upload via FTP
+        shell: pwsh
+        env:
+          FTP_HOST: ${{ secrets.SMARTERASP_FTP_HOST }}
+          FTP_USER: ${{ secrets.SMARTERASP_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.SMARTERASP_FTP_PASSWORD }}
+          SQL_CONNECTION: ${{ secrets.SMARTERASP_SQL_CONNECTION }}
+          SITE_URL: ${{ vars.SMARTERASP_SITE_URL }}
+        run: |
+          if (-not $env:FTP_HOST -or -not $env:FTP_USER -or -not $env:FTP_PASSWORD -or -not $env:SQL_CONNECTION) {
+            throw "Missing SmarterASP secrets. Add SMARTERASP_FTP_HOST, SMARTERASP_FTP_USER, SMARTERASP_FTP_PASSWORD, SMARTERASP_SQL_CONNECTION in repository settings."
+          }
+          & ./scripts/deploy-smarterasp.ps1 `
+            -FtpHost $env:FTP_HOST `
+            -FtpUser $env:FTP_USER `
+            -FtpPassword $env:FTP_PASSWORD `
+            -SqlConnectionString $env:SQL_CONNECTION `
+            -SiteUrl $env:SITE_URL

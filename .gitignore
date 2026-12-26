@@ -7,6 +7,10 @@ obj/
 *.user
 .vs/
 
+# deployment artifacts
+publish/
+InternDashBoard.Api/wwwroot/
+
 # local databases
 *.db
 *.db-shm
